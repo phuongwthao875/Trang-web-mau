@@ -1,0 +1,24 @@
+-- 1. Tạo Cơ sở dữ liệu tên là "WebsiteCuaToi"
+CREATE DATABASE WebsiteCuaToi;
+
+-- 2. Chọn Database này để làm việc
+USE WebsiteCuaToi;
+
+-- 3. Tạo bảng "Users" để chứa thông tin người dùng
+CREATE TABLE Users (
+    user_id INT AUTO_INCREMENT PRIMARY KEY,   -- Mã ID tự động tăng (1, 2, 3...)
+    full_name VARCHAR(100) NOT NULL,          -- Họ và tên
+    email VARCHAR(100) NOT NULL UNIQUE,       -- Email (không được trùng nhau)
+    password VARCHAR(255) NOT NULL,           -- Mật khẩu
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP -- Thời gian tạo tài khoản
+);
+
+-- 4. Thêm thử vài dòng dữ liệu mẫu (để test)
+INSERT INTO Users (full_name, email, password) 
+VALUES 
+('Nguyễn Văn A', 'nguyenvana@gmail.com', 'matkhau123'),
+('Trần Thị B', 'tranthib@gmail.com', 'abc456'),
+('Admin Web', 'admin@website.com', 'admin789');
+
+-- 5. Lệnh xem thử dữ liệu vừa tạo
+SELECT * FROM Users;
